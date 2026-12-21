@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do We Really Need NPUs Now? — 英文演讲背诵助手</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">Do We Really Need NPUs Now?</div>
+          <div class="brand-sub">科技英语（IC）8 分钟英文演讲背诵助手</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="视图切换">
+        <button class="nav-tab active" data-tab="trainer">逐页背诵</button>
+        <button class="nav-tab" data-tab="full">全文通读</button>
+        <button class="nav-tab" data-tab="glossary">术语闪卡 (20)</button>
+      </nav>
+
+      <div class="top-metrics">
+        <span class="metric-pill mono" id="topTimer">00:00 / 08:00</span>
+        <span class="metric-pill mastery" id="topMastery">已掌握 0 / 13 页</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: Slide-by-Slide Trainer -->
+    <section id="view-trainer" class="view-section active">
+      <div class="trainer-grid">
+        <!-- Left: Slide Preview + Rehearsal Controls -->
+        <div>
+          <div class="card slide-card">
+            <div class="slide-header">
+              <div class="slide-badge">
+                <span class="slide-num-tag mono" id="slideNumTag">P01 / 13</span>
+                <span class="slide-part-tag" id="slidePartTag">Part 1</span>
+              </div>
+              <div class="mastery-pills" aria-label="掌握状态">
+                <button class="mastery-btn" data-status="todo">未背</button>
+                <button class="mastery-btn" data-status="learning">模糊</button>
+                <button class="mastery-btn" data-status="mastered">已背熟</button>
+              </div>
+            </div>
+
+            <div class="slide-frame" id="slideFrame" title="点击放大查看幻灯片">
+              <img id="slideImage" src="slides/01.jpg" alt="Slide 01" />
+              <span class="zoom-hint">点击放大</span>
+            </div>
+
+            <div class="controls-bar">
+              <div class="btn-group">
+                <button class="btn" id="btnPrev">← 上一页</button>
+                <button class="btn btn-primary" id="btnNext">下一页 →</button>
+              </div>
+              <div class="timer-box">
+                <span>本页</span>
+                <span class="timer-readout mono" id="slideTimerReadout">00:00 / 00:22</span>
+                <button class="btn btn-sm" id="btnTimerToggle">⏱ 开始计时</button>
+                <button class="btn btn-sm" id="btnTimerReset" title="重置计时">↺</button>
+              </div>
+            </div>
+
+            <div class="practice-strip">
+              <div class="btn-group">
+                <button class="btn btn-sm btn-cobalt" id="btnSpeakSlide">▶ 朗读本页</button>
+                <button class="btn btn-sm btn-accent" id="btnAutoDeck">🔁 全程连播</button>
+              </div>
+              <div class="btn-group">
+                <span style="font-size:12px; color:#64748B;">语速</span>
+                <div class="speed-pills">
+                  <button class="speed-btn" data-rate="0.75">0.75×</button>
+                  <button class="speed-btn" data-rate="0.9">0.9×</button>
+                  <button class="speed-btn active" data-rate="1">1.0×</button>
+                  <button class="speed-btn" data-rate="1.15">1.15×</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bridge-card">
+            <span class="bridge-label">衔接逻辑</span>
+            <div class="bridge-text" id="bridgeText"></div>
+          </div>
+        </div>
+
+        <!-- Right: Script & Memorization Modes -->
+        <div class="card script-card">
+          <div class="mode-bar">
+            <div class="mode-tabs">
+              <button class="mode-btn active" data-mode="full">1 完整稿</button>
+              <button class="mode-btn" data-mode="cloze">2 挖空背诵</button>
+              <button class="mode-btn" data-mode="cues">3 关键词</button>
+              <button class="mode-btn" data-mode="blind">4 盲背演练</button>
+            </div>
+            <div class="mode-options">
+              <label class="toggle-label" id="toggleZhWrap">
+                <input type="checkbox" id="toggleZh" checked />
+                显示中文辅助
+              </label>
+            </div>
+          </div>
+
+          <div class="slide-meta-row">
+            <h2 class="slide-title-heading" id="slideTitleHeading">Do We Really Need NPUs Now?</h2>
+            <span class="word-stat mono" id="wordStat"></span>
+          </div>
+
+          <div id="scriptWorkspace"></div>
+
+          <div class="terms-box">
+            <div class="terms-heading">本页核心专业词汇（点击可听发音）</div>
+            <div class="terms-list" id="termsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Filmstrip -->
+      <div class="card filmstrip-card">
+        <div class="filmstrip-head">
+          <span class="filmstrip-title">全篇 13 页导航（点击跳转，圆点代表掌握度）</span>
+          <label class="toggle-label">
+            <input type="checkbox" id="filterUnmastered" />
+            只看未掌握页面
+          </label>
+        </div>
+        <div class="filmstrip-track" id="filmstripTrack"></div>
+      </div>
+
+      <div class="kbd-hint">
+        快捷键：<span class="kbd">←</span>/<span class="kbd">→</span> 切页 ·
+        <span class="kbd">Space</span> 开始/暂停计时 ·
+        <span class="kbd">1</span>–<span class="kbd">4</span> 切换背诵模式 ·
+        盲背模式按住 <span class="kbd">H</span> 偷看原文
+      </div>
+    </section>
+
+    <!-- TAB 2: Full Script View -->
+    <section id="view-full" class="view-section">
+      <div class="full-script-toolbar">
+        <div>
+          <h2 style="margin:0; font-size:20px; color:#0F294A;">全篇演讲稿通读</h2>
+          <div id="fullScriptStats" style="font-size:13px; color:#64748B; margin-top:2px;"></div>
+        </div>
+        <div class="btn-group">
+          <label class="toggle-label" style="margin-right:6px;">
+            <input type="checkbox" id="toggleFullZh" checked />
+            显示中文翻译
+          </label>
+          <button class="btn" id="btnCopyFullEn">📋 复制纯英文稿</button>
+          <button class="btn btn-primary" id="btnPrintFull">🖨️ 打印 / 存为 PDF</button>
+        </div>
+      </div>
+      <div class="full-script-list" id="fullScriptList"></div>
+    </section>
+
+    <!-- TAB 3: IC Glossary & Flashcards -->
+    <section id="view-glossary" class="view-section">
+      <div class="glossary-bar">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnGlossaryTable">📖 双语速查表 (20)</button>
+          <button class="btn" id="btnGlossaryFlash">🃏 翻卡背词模式</button>
+        </div>
+        <input type="search" id="glossarySearch" class="search-input" placeholder="搜索英文术语或中文释义..." />
+      </div>
+
+      <div class="card glossary-table-wrap" id="glossaryTableWrap">
+        <table class="glossary-table">
+          <thead>
+            <tr>
+              <th>English Term</th>
+              <th>IPA</th>
+              <th>Plain English Meaning</th>
+              <th>中文对照</th>
+              <th style="width:64px;">发音</th>
+            </tr>
+          </thead>
+          <tbody id="glossaryTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="flashcard-stage hidden" id="flashcardStage">
+        <div id="flashProgress" style="font-size:13px; font-weight:600; color:#475569; margin-bottom:12px;"></div>
+        <div class="flashcard" id="flashcard">
+          <span class="flashcard-group" id="flashGroup"></span>
+          <div class="flashcard-term" id="flashTerm"></div>
+          <div class="flashcard-ipa mono" id="flashIpa"></div>
+          <button class="btn btn-sm btn-cobalt" id="btnFlashSpeak">🔊 听发音</button>
+          <div id="flashTapHint" style="font-size:12.5px; color:#94A3B8; margin-top:6px;">点击卡片翻转查看释义</div>
+          <div class="flashcard-answer hidden" id="flashAnswer">
+            <div class="flashcard-zh" id="flashZh"></div>
+            <div class="flashcard-en" id="flashEn"></div>
+          </div>
+        </div>
+        <div class="flashcard-actions">
+          <button class="btn" id="btnFlashPrev">← 上一张</button>
+          <button class="btn btn-accent" id="btnFlashAgain">再练一次</button>
+          <button class="btn btn-primary" id="btnFlashKnown">✓ 已记住</button>
+          <button class="btn" id="btnFlashNext">下一张 →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" title="点击或按 Esc 关闭">
+    <img id="lightboxImg" src="slides/01.jpg" alt="Zoomed Slide" />
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
