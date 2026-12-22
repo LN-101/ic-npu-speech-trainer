@@ -810,6 +810,7 @@ html, body {
 }
 
 .filmstrip-track {
+  position: relative;
   display: flex;
   gap: 10px;
   overflow-x: auto;

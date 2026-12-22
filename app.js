@@ -385,8 +385,12 @@
     state.slideSec = 0;
     saveState();
     renderTrainer();
+    const track = $("#filmstripTrack");
     const activeThumb = $(`.thumb-item[data-go="${clamped}"]`);
-    if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (track && activeThumb) {
+      const targetLeft = activeThumb.offsetLeft - (track.clientWidth - activeThumb.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
   }
 
   // Full Script View
