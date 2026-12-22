@@ -35,7 +35,7 @@
     <section id="view-trainer" class="view-section active">
       <div class="trainer-grid">
         <!-- Left: Slide Preview + Rehearsal Controls -->
-        <div>
+        <div class="left-pane">
           <div class="card slide-card">
             <div class="slide-header">
               <div class="slide-badge">
@@ -112,11 +112,13 @@
             <span class="word-stat mono" id="wordStat"></span>
           </div>
 
-          <div id="scriptWorkspace"></div>
+          <div class="script-scroll-body" id="scriptScrollBody">
+            <div id="scriptWorkspace"></div>
 
-          <div class="terms-box">
-            <div class="terms-heading">本页核心专业词汇（点击可听发音）</div>
-            <div class="terms-list" id="termsList"></div>
+            <div class="terms-box">
+              <div class="terms-heading">本页核心专业词汇（点击可听发音）</div>
+              <div class="terms-list" id="termsList"></div>
+            </div>
           </div>
         </div>
       </div>

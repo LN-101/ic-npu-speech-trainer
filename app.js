@@ -147,8 +147,14 @@
   }
 
   function highlightSpeakingSentence() {
+    const sc = $("#scriptScrollBody");
     $$(".sentence-item").forEach((el, idx) => {
-      el.classList.toggle("speaking", idx === state.speakingSentenceIdx);
+      const active = idx === state.speakingSentenceIdx;
+      el.classList.toggle("speaking", active);
+      if (active && sc && sc.scrollHeight > sc.clientHeight) {
+        const targetTop = el.offsetTop - (sc.clientHeight - el.clientHeight) / 2;
+        sc.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      }
     });
   }
 
@@ -385,6 +391,8 @@
     state.slideSec = 0;
     saveState();
     renderTrainer();
+    const sc = $("#scriptScrollBody");
+    if (sc) sc.scrollTop = 0;
     const track = $("#filmstripTrack");
     const activeThumb = $(`.thumb-item[data-go="${clamped}"]`);
     if (track && activeThumb) {

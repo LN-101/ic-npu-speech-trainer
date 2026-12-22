@@ -168,6 +168,10 @@ html, body {
 }
 
 /* Left Panel: Slide + Controls */
+.left-pane {
+  position: sticky;
+  top: 76px;
+}
 .slide-card {
   overflow: hidden;
 }
@@ -437,7 +441,47 @@ html, body {
 
 /* Right Panel: Script Memorization Workspace */
 .script-card {
-  padding: 16px 18px 18px;
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 76px;
+  height: min(calc(100vh - 96px), 780px);
+  min-height: 460px;
+  overflow: hidden;
+}
+
+.mode-bar,
+.slide-meta-row {
+  flex-shrink: 0;
+}
+
+.script-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.script-scroll-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.script-scroll-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.script-scroll-body::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+
+.script-scroll-body::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
 
 .mode-bar {
@@ -1108,6 +1152,18 @@ html, body {
 @media (max-width: 980px) {
   .trainer-grid {
     grid-template-columns: 1fr;
+  }
+  .left-pane,
+  .script-card {
+    position: static;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+  }
+  .script-scroll-body {
+    overflow-y: visible;
+    padding-right: 0;
   }
   .topbar-inner {
     padding: 10px 14px;
