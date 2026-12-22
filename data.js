@@ -8,12 +8,13 @@ const SPEECH_SLIDES = [
     part: "Part 1 · Opening & Die Area",
     title: "Do We Really Need NPUs Now?",
     image: "slides/01.jpg",
-    targetSec: 22,
-    bridge: "开场抛出核心问题与 8 分钟路线图 → 切入第 2 页探讨当前“端侧 AI 热潮”到底是真技术还是营销噱头。",
+    targetSec: 26,
+    bridge: "开场用芯片中新增的 AI 模块引发好奇，点出“从 2024 热潮到 2026 现实”的 8 分钟主线 → 切入第 2 页给出总判断并展开四步路线图。",
     cues: [
       "问候：Good morning, professor and classmates",
-      "主题：Do we really need NPUs now?",
-      "8 分钟四大内容：芯片架构 → 神经网络数学 → GPU vs NPU → 2025–2026 更新 + 词汇表"
+      "点题：Today my topic is: Do we really need NPUs now?",
+      "引出好奇：新电脑和手机都在 CPU/GPU 旁宣传专用 AI 模块，大家仍好奇它到底干什么",
+      "定调主线：8 分钟内拆解芯片内部，从 2024 hype 追踪到 2026 reality"
     ],
     sentences: [
       {
@@ -27,16 +28,20 @@ const SPEECH_SLIDES = [
         blanks: ["topic", "NPUs"]
       },
       {
-        en: "In about eight minutes, we will explore modern chip architecture, neural math, GPU versus NPU, the latest 2025 and 2026 silicon updates, and a bilingual vocabulary table at the end.",
-        zh: "在大约 8 分钟内，我们将探讨现代芯片架构、神经网络数学、GPU 与 NPU 对比、2025–2026 最新芯片进展，以及文末的双语词汇表。",
-        blanks: ["eight minutes", "chip architecture", "neural math", "GPU versus NPU", "silicon updates", "bilingual vocabulary"]
+        en: "Every new laptop and phone now advertises a dedicated AI block next to the CPU and GPU, yet many people still wonder what it truly does.",
+        zh: "如今每台新笔记本和手机都在 CPU 与 GPU 旁大肆宣传一块专用 AI 模块，但很多人依然好奇它究竟起什么作用。",
+        blanks: ["advertises", "dedicated AI block", "CPU and GPU", "truly does"]
+      },
+      {
+        en: "In the next eight minutes, let's look inside the chip and trace NPUs from the 2024 hype to the 2026 reality.",
+        zh: "接下来的 8 分钟里，让我们走进芯片内部，从 2024 年的热潮一路追踪到 2026 年的真实格局。",
+        blanks: ["eight minutes", "inside the chip", "2024 hype", "2026 reality"]
       }
     ],
     terms: [
       { term: "NPU", ipa: "/ˌen.piːˈjuː/", zh: "神经网络处理单元" },
-      { term: "chip architecture", ipa: "/tʃɪp ˈɑːrkɪtektʃər/", zh: "芯片架构" },
-      { term: "silicon", ipa: "/ˈsɪlɪkən/", zh: "硅片 / 芯片硬件" },
-      { term: "bilingual", ipa: "/baɪˈlɪŋɡwəl/", zh: "双语的" }
+      { term: "dedicated AI block", ipa: "/ˈdedɪkeɪtɪd eɪˈaɪ blɑːk/", zh: "专用 AI 硬件模块" },
+      { term: "hype", ipa: "/haɪp/", zh: "热潮 / 过度炒作" }
     ]
   },
   {
@@ -45,13 +50,13 @@ const SPEECH_SLIDES = [
     part: "Part 1 · Opening & Die Area",
     title: "On-Device AI: Real Deal or Hype?",
     image: "slides/02.jpg",
-    targetSec: 30,
-    bridge: "给出总回答“两者兼有（a bit of both）”并列出 4 步路线 → 进入第 3 页从物理芯片裸片面积（Die Area）切入。",
+    targetSec: 32,
+    bridge: "给出总回答“两者兼有（a bit of both）”并首次完整报出 4 步路线图 → 进入第 3 页从物理芯片裸片面积（Die Area）切入。",
     cues: [
       "三大案例：Apple Intelligence、Microsoft Recall、Google Pixel → 推广 on-device AI",
       "核心提问：truly useful or marketing hype?",
       "金句回答：Honestly, it is a bit of both.",
-      "四段路线：die area → neural math & MAC → GPU speed vs NPU power → 2026 updates & glossary"
+      "四段路线：To see why, walk through 4 parts — die area → neural math & MAC → GPU speed vs NPU power → 2026 updates & bilingual glossary"
     ],
     sentences: [
       {
@@ -70,15 +75,16 @@ const SPEECH_SLIDES = [
         blanks: ["a bit of both"]
       },
       {
-        en: "We will cover four parts: chip die area, neural math and MAC hardware, GPU speed versus NPU power, and 2026 updates plus our glossary.",
-        zh: "我们将分四部分展开：芯片面积、神经网络数学与 MAC 硬件、GPU 速度与 NPU 功耗，以及 2026 年最新进展和词汇表。",
-        blanks: ["die area", "MAC hardware", "GPU speed", "NPU power", "glossary"]
+        en: "To see why, we will walk through four parts: chip die area, neural math and MAC hardware, GPU speed versus NPU power, and 2026 updates plus our bilingual glossary.",
+        zh: "为了看清原因，我们将分四部分展开：芯片面积、神经网络数学与 MAC 硬件、GPU 速度与 NPU 功耗，以及 2026 年最新进展和双语词汇表。",
+        blanks: ["four parts", "die area", "MAC hardware", "GPU speed", "NPU power", "bilingual glossary"]
       }
     ],
     terms: [
       { term: "on-device AI", ipa: "/ɒn dɪˈvaɪs eɪˈaɪ/", zh: "端侧人工智能" },
       { term: "marketing hype", ipa: "/ˈmɑːrkɪtɪŋ haɪp/", zh: "营销炒作 / 噱头" },
-      { term: "Neural Processing Unit", ipa: "/ˈnjʊrəl ˈprɑːsesɪŋ ˈjuːnɪt/", zh: "神经网络处理单元" }
+      { term: "Neural Processing Unit", ipa: "/ˈnjʊrəl ˈprɑːsesɪŋ ˈjuːnɪt/", zh: "神经网络处理单元" },
+      { term: "bilingual glossary", ipa: "/baɪˈlɪŋɡwəl ˈɡlɑːsəri/", zh: "双语词汇表" }
     ]
   },
   {
