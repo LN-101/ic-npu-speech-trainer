@@ -5,7 +5,7 @@ const SPEECH_SLIDES = [
   {
     id: 1,
     code: "01",
-    part: "Part 1 · Opening & Die Area",
+    part: "Part 1 · Opening & On-Device Shift",
     title: "Do We Really Need NPUs Now?",
     image: "slides/01.jpg",
     targetSec: 26,
@@ -47,16 +47,16 @@ const SPEECH_SLIDES = [
   {
     id: 2,
     code: "02",
-    part: "Part 1 · Opening & Die Area",
+    part: "Part 1 · Opening & On-Device Shift",
     title: "On-Device AI: Real Deal or Hype?",
     image: "slides/02.jpg",
     targetSec: 32,
-    bridge: "给出总回答“两者兼有（a bit of both）”并首次完整报出 4 步路线图 → 进入第 3 页从物理芯片裸片面积（Die Area）切入。",
+    bridge: "给出总回答“两者兼有（a bit of both）”并报出 4 步路线图 → 进入第 3 页先回答：为什么要把 AI 从云端搬到本地设备？",
     cues: [
       "三大案例：Apple Intelligence、Microsoft Recall、Google Pixel → 推广 on-device AI",
       "核心提问：truly useful or marketing hype?",
       "金句回答：Honestly, it is a bit of both.",
-      "四段路线：To see why, walk through 4 parts — die area → neural math & MAC → GPU speed vs NPU power → 2026 updates & bilingual glossary"
+      "四段路线：To see why, walk through 4 parts — why on-device AI needs special silicon → neural math & MAC → GPU speed vs NPU power → 2026 updates & bilingual glossary"
     ],
     sentences: [
       {
@@ -75,9 +75,9 @@ const SPEECH_SLIDES = [
         blanks: ["a bit of both"]
       },
       {
-        en: "To see why, we will walk through four parts: chip die area, neural math and MAC hardware, GPU speed versus NPU power, and 2026 updates plus our bilingual glossary.",
-        zh: "为了看清原因，我们将分四部分展开：芯片面积、神经网络数学与 MAC 硬件、GPU 速度与 NPU 功耗，以及 2026 年最新进展和双语词汇表。",
-        blanks: ["four parts", "die area", "MAC hardware", "GPU speed", "NPU power", "bilingual glossary"]
+        en: "To see why, we will walk through four parts: why on-device AI needs special silicon, neural math and MAC hardware, GPU speed versus NPU power, and 2026 updates plus our bilingual glossary.",
+        zh: "为了看清原因，我们将分四部分展开：为什么端侧 AI 需要专用芯片、神经网络数学与 MAC 硬件、GPU 速度与 NPU 功耗，以及 2026 年最新进展和双语词汇表。",
+        blanks: ["four parts", "special silicon", "MAC hardware", "GPU speed", "NPU power", "bilingual glossary"]
       }
     ],
     terms: [
@@ -90,50 +90,50 @@ const SPEECH_SLIDES = [
   {
     id: 3,
     code: "03",
-    part: "Part 1 · Opening & Die Area",
-    title: "Why Is the NPU So Small on a Chip?",
+    part: "Part 1 · Opening & On-Device Shift",
+    title: "Why Move AI From Cloud to Device?",
     image: "slides/03.jpg",
     targetSec: 46,
-    bridge: "说明芯片面积极其宝贵、NPU 只是片上系统的一小块 → 引出第 4 页：既然面积这么贵，为什么还要专门加硬件加速器？",
+    bridge: "承接第 2 页端侧 AI 热潮，讲清“隐私 / 离线零延迟 / 省云端算力成本”三大动因 → 收尾直抛核心芯片问题：搬到 SoC 芯片后，该由哪个模块来算？无缝衔接第 4 页 CPU/GPU/NPU。",
     cues: [
-      "SoC（System on a Chip）中 NPU 面积出人意料地小",
-      "数字锚点 5×：Apple M3 Max 上 Display & I/O 面积 ≈ NPU 的 5 倍",
-      "手机优先：A17 Pro / A19 Pro 占比更大；2017 年手机就有 NPU（比 PC 早 7 年）",
-      "面积博弈：AMD CEO Lisa Su 提到微软催促 'more TOPS'，挤占 CPU 核心面积",
-      "2026 转向：Intel Panther Lake NPU 5 从 6 引擎缩到 3 引擎，保持 50 TOPS 但省面积"
+      "过渡发问：在看芯片模块前，为什么非要把 AI 从云端搬到本地设备？",
+      "01 Privacy：照片、语音、屏幕数据留在本地，不上传远程服务器",
+      "02 Instant & Offline：实时字幕与背景虚化零网络延迟，坐飞机离线也能用",
+      "03 Lower Cloud Cost：每天数十亿次请求跑在用户芯片上，大幅节省云端能耗与账单",
+      "衔接第 4 页：一旦 AI 搬进片上系统（SoC），到底该由哪一块硅片来做这些数学计算？"
     ],
     sentences: [
       {
-        en: "Inside a modern System on a Chip, or SoC, the NPU is surprisingly small.",
-        zh: "在现代片上系统（SoC）内部，NPU 的物理面积小得令人意外。",
-        blanks: ["System on a Chip", "SoC", "surprisingly small"]
+        en: "Before looking at chip blocks, why move AI from the cloud onto your own device at all? Three practical reasons drive this shift.",
+        zh: "在观察芯片内部模块之前，为什么非要把 AI 从云端搬到自己的设备上呢？有三个非常现实的原因推动着这一转变。",
+        blanks: ["chip blocks", "from the cloud", "Three practical reasons"]
       },
       {
-        en: "On Apple's M3 Max, display engines and I/O take about five times more die area than the Neural Engine.",
-        zh: "在苹果 M3 Max 芯片上，显示引擎和 I/O 接口占用的芯片面积大约是神经网络引擎的 5 倍。",
-        blanks: ["M3 Max", "display engines", "five times", "die area", "Neural Engine"]
+        en: "First, privacy: your personal photos, voice, and screen data stay inside your device instead of being uploaded to remote servers.",
+        zh: "第一是隐私：你的个人照片、语音和屏幕数据都留在设备内部，而不是上传到远程服务器。",
+        blanks: ["privacy", "stay inside", "remote servers"]
       },
       {
-        en: "Smaller phone chips like the A17 Pro and A19 Pro give NPUs a larger share, and phones used NPUs since 2017—seven years before PCs.",
-        zh: "像 A17 Pro 和 A19 Pro 这样更小的手机芯片给 NPU 分配了更高占比，而且手机从 2017 年起就普及了 NPU——比 PC 早了整整 7 年。",
-        blanks: ["A17 Pro", "A19 Pro", "larger share", "2017", "seven years"]
+        en: "Second, instant response and offline use: live captions and camera blur work with zero network latency, even on a flight.",
+        zh: "第二是即时响应与离线可用：实时字幕和摄像头虚化做到零网络延迟，甚至在飞机上也能正常运行。",
+        blanks: ["instant response", "offline use", "zero network latency", "on a flight"]
       },
       {
-        en: "Because die area is scarce, AMD CEO Lisa Su noted Microsoft kept pushing for more TOPS, trading space away from CPU cores.",
-        zh: "由于芯片面积极为稀缺，AMD 首席执行官苏姿丰曾提到微软不断施压要求“更高 TOPS”，这不得不挤占原本属于 CPU 核心的面积。",
-        blanks: ["scarce", "Lisa Su", "more TOPS", "CPU cores"]
+        en: "Third, lower cloud cost: running billions of daily tasks on user chips saves tech companies massive server energy and bills.",
+        zh: "第三是降低云端成本：把每天数十亿次任务放到用户芯片上运行，为科技公司省下巨额服务器能耗与开支。",
+        blanks: ["lower cloud cost", "user chips", "server energy"]
       },
       {
-        en: "By 2026, Intel's Panther Lake NPU 5 shrank from six engines to three to save die area at fifty TOPS.",
-        zh: "到了 2026 年，英特尔 Panther Lake 的 NPU 5 在保持 50 TOPS 的同时将计算引擎从 6 个精简为 3 个，以节省宝贵的芯片面积。",
-        blanks: ["Panther Lake", "NPU 5", "six engines to three", "fifty TOPS"]
+        en: "That leads directly to our IC design question: once AI moves onto your System on a Chip, or SoC, which silicon block should actually do the math?",
+        zh: "这就直接引出了我们的集成电路设计问题：一旦 AI 搬上了你的片上系统（SoC），究竟应该由哪一块芯片模块来做这些数学计算呢？",
+        blanks: ["IC design question", "System on a Chip", "SoC", "silicon block"]
       }
     ],
     terms: [
+      { term: "on-device AI", ipa: "/ɒn dɪˈvaɪs eɪˈaɪ/", zh: "端侧人工智能" },
+      { term: "network latency", ipa: "/ˈnetwɜːrk ˈleɪtənsi/", zh: "网络延迟" },
       { term: "SoC", ipa: "/ˌes.oʊˈsiː/", zh: "片上系统 (System on a Chip)" },
-      { term: "die area", ipa: "/daɪ ˈeriə/", zh: "芯片裸片面积" },
-      { term: "scarce", ipa: "/skers/", zh: "稀缺的" },
-      { term: "TOPS", ipa: "/tɑːps/", zh: "每秒万亿次运算" }
+      { term: "silicon block", ipa: "/ˈsɪlɪkən blɑːk/", zh: "芯片功能模块" }
     ]
   },
   {
@@ -153,9 +153,9 @@ const SPEECH_SLIDES = [
     ],
     sentences: [
       {
-        en: "Why add special blocks to a chip? Computers are math machines.",
-        zh: "为什么要在芯片里添加专用模块？因为计算机本质上就是数学机器。",
-        blanks: ["special blocks", "math machines"]
+        en: "Once AI moves onto your chip, which block should run it? Computers are math machines.",
+        zh: "一旦 AI 搬到你的芯片上，该由哪个模块来运行它？因为计算机本质上就是数学机器。",
+        blanks: ["onto your chip", "math machines"]
       },
       {
         en: "A CPU is flexible and exact, using a few large cores for complex logic.",
@@ -466,20 +466,19 @@ const SPEECH_SLIDES = [
     part: "Part 4 · Real-World Apps & Verdict",
     title: "Where NPUs Actually Shine Today",
     image: "slides/10.jpg",
-    targetSec: 60,
-    bridge: "全景展现 NPU 四大落地场景与 GPU/Windows ML 的清晰边界 → 进入第 11 页给出市场数据与最终结论。",
+    targetSec: 52,
+    bridge: "精炼展现 NPU 三大真实落地场景与 GPU/Windows ML 的清晰边界 → 进入第 11 页给出市场数据与最终结论。",
     cues: [
-      "场景 1 通话音频：Live Captions 实时翻译 + Studio Effects 背景虚化/人声降噪（省电续航）",
-      "场景 2 手机穿戴：~200 小模型（人像虚化、自动补全、心率、车祸检测）",
-      "场景 3 端侧小模型与搜索：Phi Silica (20 tok/s) · Apple ~3B API · 本地 OCR 检索（含 opt-in 加密 Recall / VBS Enclave）",
-      "场景 4 创意与安全：Adobe Premiere · Filmora · McAfee 深度伪造检测 · BUFFERZONE",
-      "工程边界：重型 LLM（Ollama / LM Studio）仍在 GPU；Windows ML 统一调度三者"
+      "01 通话与音频：Live Captions 实时翻译 + Studio Effects 背景虚化/人声聚焦（插电池静音跑）",
+      "02 端侧小模型与本地搜索：Phi Silica (20 tok/s) · Apple ~3B 离线 API · 本地 OCR 检索（含 opt-in 加密 Recall / VBS Enclave）",
+      "03 创意媒体与本地安全：Adobe Premiere / Filmora 场景与音频标记 · McAfee 深度伪造检测 · BUFFERZONE 防钓鱼",
+      "工程边界：重型 LLM（Ollama / LM Studio）仍在 GPU；Windows ML 统一路由三者"
     ],
     sentences: [
       {
-        en: "So where do NPUs actually shine in daily life today? Four practical areas stand out.",
-        zh: "那么如今 NPU 在日常生活中究竟在哪些地方大放异彩？有四个非常务实的领域脱颖而出。",
-        blanks: ["actually shine", "Four practical areas"]
+        en: "So where do NPUs actually shine in daily life today? Three practical areas stand out.",
+        zh: "那么如今 NPU 在日常生活中究竟在哪些地方大放异彩？有三个非常务实的领域脱颖而出。",
+        blanks: ["actually shine", "Three practical areas"]
       },
       {
         en: "First, always-on calls and audio: Live Captions, real-time translation, and Studio Effects like background blur and voice focus run quietly on battery.",
@@ -487,23 +486,18 @@ const SPEECH_SLIDES = [
         blanks: ["Live Captions", "real-time translation", "Studio Effects", "background blur", "voice focus"]
       },
       {
-        en: "Second, phones and wearables, where around two hundred small models already handle portrait blur, autocomplete, heart rate, and crash detection.",
-        zh: "第二，手机与可穿戴设备：大约两百个轻量模型早已默默支撑着人像虚化、输入预测、心率监测和车祸检测。",
-        blanks: ["phones and wearables", "two hundred small models", "heart rate", "crash detection"]
-      },
-      {
-        en: "Third, compact local models and search: Microsoft's Phi Silica at twenty tokens per second, Apple's three-billion offline API, and private local OCR search, including opt-in encrypted Recall in a VBS Enclave.",
-        zh: "第三，端侧轻量模型与搜索：每秒 20 词的微软 Phi Silica、苹果 30 亿参数离线 API，以及隐私本地 OCR 搜索（包括运行在 VBS 安全隔离区内的可选加密 Recall）。",
+        en: "Second, offline small models and local search: Microsoft's Phi Silica at twenty tokens per second, Apple's three-billion offline API, and private local OCR search, including opt-in encrypted Recall in a VBS Enclave.",
+        zh: "第二，离线轻量模型与本地搜索：每秒 20 词的微软 Phi Silica、苹果 30 亿参数离线 API，以及隐私本地 OCR 搜索（包括运行在 VBS 安全隔离区内的可选加密 Recall）。",
         blanks: ["Phi Silica", "twenty tokens per second", "three-billion offline API", "OCR search", "VBS Enclave"]
       },
       {
-        en: "Fourth, creative and security tools like Adobe Premiere, Filmora, McAfee deepfake checks, and BUFFERZONE.",
-        zh: "第四，创意媒体与本地安全应用，如 Adobe Premiere、Filmora、McAfee 深度伪造检测和 BUFFERZONE 防钓鱼。",
-        blanks: ["Adobe Premiere", "Filmora", "McAfee deepfake", "BUFFERZONE"]
+        en: "Third, creative and security tools: Adobe Premiere and Filmora use Windows ML for scene and audio tagging, while McAfee checks deepfakes and BUFFERZONE blocks phishing locally.",
+        zh: "第三，创意媒体与本地安全工具：Adobe Premiere 和 Filmora 通过 Windows ML 做场景与音频标记，而 McAfee 本地检测深度伪造、BUFFERZONE 拦截钓鱼攻击。",
+        blanks: ["Adobe Premiere", "Filmora", "Windows ML", "McAfee", "BUFFERZONE"]
       },
       {
-        en: "Heavy local LLMs like Ollama and LM Studio still run on GPUs, while Windows ML routes tasks across CPU, GPU, and NPU.",
-        zh: "而像 Ollama 和 LM Studio 这类重型本地大模型依然运行在 GPU 上，Windows ML 则统一将不同任务智能路由至 CPU、GPU 和 NPU。",
+        en: "Still, heavy local LLMs like Ollama and LM Studio stay on GPUs, while Windows ML routes tasks across CPU, GPU, and NPU.",
+        zh: "不过，像 Ollama 和 LM Studio 这类重型本地大模型依然留在 GPU 上，Windows ML 则统一将不同任务路由至 CPU、GPU 和 NPU。",
         blanks: ["Ollama", "LM Studio", "Windows ML", "routes tasks"]
       }
     ],
@@ -562,13 +556,13 @@ const SPEECH_SLIDES = [
     bridge: "展示芯片硬件 10 个核心术语 → 翻至最后一页展示神经网络与演讲高频术语并致谢。",
     cues: [
       "一句话带过 Part 1：10 个核心芯片硬件术语",
-      "点读关键词：SoC, NPU, die area, TOPS, MAC, SRAM cache, quantization, memory bandwidth"
+      "点读关键词：SoC, NPU, on-device AI, TOPS, MAC, SRAM cache, quantization, memory bandwidth"
     ],
     sentences: [
       {
-        en: "Here is Part One of our bilingual glossary with ten core chip hardware terms—including SoC, NPU, die area, TOPS, MAC, SRAM cache, quantization, and memory bandwidth.",
-        zh: "这是双语词汇表的第一部分，汇总了 10 个核心芯片硬件术语——包括片上系统、NPU、芯片面积、TOPS、乘加运算、SRAM 缓存、量化与内存带宽。",
-        blanks: ["Part One", "bilingual glossary", "chip hardware", "quantization", "memory bandwidth"]
+        en: "Here is Part One of our bilingual glossary with ten core chip hardware terms—including SoC, NPU, on-device AI, TOPS, MAC, SRAM cache, quantization, and memory bandwidth.",
+        zh: "这是双语词汇表的第一部分，汇总了 10 个核心芯片硬件术语——包括片上系统、NPU、端侧 AI、TOPS、乘加运算、SRAM 缓存、量化与内存带宽。",
+        blanks: ["Part One", "bilingual glossary", "on-device AI", "quantization", "memory bandwidth"]
       }
     ],
     terms: [
@@ -612,7 +606,7 @@ const GLOSSARY_TERMS = [
   // Part 1: Chip Hardware & Architecture (Slide 12)
   { group: "Hardware", term: "SoC (System on a Chip)", speak: "System on a Chip", ipa: "/ˌes.oʊˈsiː/", en: "All main processors on one silicon chip", zh: "片上系统" },
   { group: "Hardware", term: "NPU (Neural Processing Unit)", speak: "Neural Processing Unit", ipa: "/ˌen.piːˈjuː/", en: "Low-power block built for AI math", zh: "神经网络处理单元" },
-  { group: "Hardware", term: "Die Area", speak: "Die Area", ipa: "/daɪ ˈeriə/", en: "Physical silicon space on a chip", zh: "芯片面积 / 裸片面积" },
+  { group: "Hardware", term: "On-Device AI (Edge AI)", speak: "On-Device AI", ipa: "/ɒn dɪˈvaɪs eɪˈaɪ/", en: "Running AI models locally on your chip", zh: "端侧 AI / 本地人工智能" },
   { group: "Hardware", term: "Hardware Accelerator", speak: "Hardware Accelerator", ipa: "/ˈhɑːrdwer əkˈseləreɪtər/", en: "Dedicated circuit for one repeated job", zh: "硬件加速器" },
   { group: "Hardware", term: "TOPS (Tera Ops / Sec)", speak: "Tera Operations Per Second", ipa: "/tɑːps/", en: "Trillion ops/sec (AI speed unit)", zh: "每秒万亿次运算（算力）" },
   { group: "Hardware", term: "MAC (Multiply-Accumulate)", speak: "Multiply Accumulate", ipa: "/mæk/", en: "Multiply two numbers and add to total", zh: "乘加运算" },
