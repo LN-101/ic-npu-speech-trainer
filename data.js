@@ -466,46 +466,46 @@ const SPEECH_SLIDES = [
     part: "Part 4 · Real-World Apps & Verdict",
     title: "Where NPUs Actually Shine Today",
     image: "slides/10.jpg",
-    targetSec: 52,
-    bridge: "精炼展现 NPU 三大真实落地场景与 GPU/Windows ML 的清晰边界 → 进入第 11 页给出市场数据与最终结论。",
+    targetSec: 44,
+    bridge: "用手机与电脑三大日常高频场景讲清 NPU 价值，并用 GPU 边界收尾 → 第 11 页给出市场数据与最终结论。",
     cues: [
-      "01 通话与音频：Live Captions 实时翻译 + Studio Effects 背景虚化/人声聚焦（插电池静音跑）",
-      "02 端侧小模型与本地搜索：Phi Silica (20 tok/s) · Apple ~3B 离线 API · 本地 OCR 检索（含 opt-in 加密 Recall / VBS Enclave）",
-      "03 创意媒体与本地安全：Adobe Premiere / Filmora 场景与音频标记 · McAfee 深度伪造检测 · BUFFERZONE 防钓鱼",
-      "工程边界：重型 LLM（Ollama / LM Studio）仍在 GPU；Windows ML 统一路由三者"
+      "01 AI 拍照 & 一键消除：night mode / portrait blur / Clean Up / Photo Assist",
+      "02 隐形后台 AI：Face ID / local photo search / scam blocking（90% daily vs 38% notice）",
+      "03 视频会议虚化：Studio Effects / Zoom / Teams 在 PC NPU 上省电跑虚化与人声聚焦",
+      "边界：Lightroom denoise 与本地 LLM 归 GPU；NPU 专攻安静的日常任务"
     ],
     sentences: [
       {
-        en: "So where do NPUs actually shine in daily life today? Three practical areas stand out.",
-        zh: "那么如今 NPU 在日常生活中究竟在哪些地方大放异彩？有三个非常务实的领域脱颖而出。",
-        blanks: ["actually shine", "Three practical areas"]
+        en: "Where do NPUs actually shine today? Three daily tasks stand out.",
+        zh: "NPU 如今究竟在哪些地方大放异彩？三个日常场景最为突出。",
+        blanks: ["actually shine", "Three daily tasks"]
       },
       {
-        en: "First, always-on calls and audio: Live Captions, real-time translation, and Studio Effects like background blur and voice focus run quietly on battery.",
-        zh: "第一，常驻通话与音频：实时字幕、实时翻译，以及背景虚化、人声聚焦等工作室特效，都能在电池供电下安静流畅运行。",
-        blanks: ["Live Captions", "real-time translation", "Studio Effects", "background blur", "voice focus"]
+        en: "First, AI photos: phone NPUs power night mode, portrait blur, and one-tap object removal like Clean Up and Photo Assist.",
+        zh: "第一，AI 拍照与修图：手机 NPU 驱动夜景模式、人像虚化，以及 Clean Up、Photo Assist 这类一键消除功能。",
+        blanks: ["night mode", "portrait blur", "object removal", "Clean Up", "Photo Assist"]
       },
       {
-        en: "Second, offline small models and local search: Microsoft's Phi Silica at twenty tokens per second, Apple's three-billion offline API, and private local OCR search, including opt-in encrypted Recall in a VBS Enclave.",
-        zh: "第二，离线轻量模型与本地搜索：每秒 20 词的微软 Phi Silica、苹果 30 亿参数离线 API，以及隐私本地 OCR 搜索（包括运行在 VBS 安全隔离区内的可选加密 Recall）。",
-        blanks: ["Phi Silica", "twenty tokens per second", "three-billion offline API", "OCR search", "VBS Enclave"]
+        en: "Second, invisible background AI: Face ID, local photo search, and scam blocking—ninety percent use phone AI daily, yet only thirty-eight percent notice.",
+        zh: "第二，隐形后台 AI：Face ID、本地相册搜图与诈骗电话拦截——90% 的人每天在用手机 AI，却只有 38% 察觉。",
+        blanks: ["invisible background AI", "Face ID", "local photo search", "scam blocking", "ninety percent", "thirty-eight percent"]
       },
       {
-        en: "Third, creative and security tools: Adobe Premiere and Filmora use Windows ML for scene and audio tagging, while McAfee checks deepfakes and BUFFERZONE blocks phishing locally.",
-        zh: "第三，创意媒体与本地安全工具：Adobe Premiere 和 Filmora 通过 Windows ML 做场景与音频标记，而 McAfee 本地检测深度伪造、BUFFERZONE 拦截钓鱼攻击。",
-        blanks: ["Adobe Premiere", "Filmora", "Windows ML", "McAfee", "BUFFERZONE"]
+        en: "Third, video calls: Studio Effects, Zoom, and Teams run background blur and voice focus on PC NPUs to save battery.",
+        zh: "第三，视频会议：Studio Effects、Zoom 和 Teams 在电脑 NPU 上运行背景虚化和人声聚焦，更省电。",
+        blanks: ["Studio Effects", "background blur", "voice focus", "save battery"]
       },
       {
-        en: "Still, heavy local LLMs like Ollama and LM Studio stay on GPUs, while Windows ML routes tasks across CPU, GPU, and NPU.",
-        zh: "不过，像 Ollama 和 LM Studio 这类重型本地大模型依然留在 GPU 上，Windows ML 则统一将不同任务路由至 CPU、GPU 和 NPU。",
-        blanks: ["Ollama", "LM Studio", "Windows ML", "routes tasks"]
+        en: "Heavy AI like Lightroom denoise and local LLMs stays on GPUs—NPUs own quiet daily work.",
+        zh: "像 Lightroom 降噪和本地大模型这类重型 AI 仍留在 GPU 上，NPU 则专攻安静的日常任务。",
+        blanks: ["Lightroom denoise", "local LLMs", "quiet daily work"]
       }
     ],
     terms: [
-      { term: "Live Captions", ipa: "/laɪv ˈkæpʃənz/", zh: "实时字幕" },
-      { term: "Phi Silica", ipa: "/faɪ ˈsɪlɪkə/", zh: "微软端侧 4-bit NPU 小语言模型" },
-      { term: "OCR", ipa: "/ˌoʊ.siːˈɑːr/", zh: "光学字符识别" },
-      { term: "VBS Enclave", ipa: "/ˌviː.biːˈes ˈenkleɪv/", zh: "基于虚拟化的安全隔离区" }
+      { term: "object removal", ipa: "/ˈɑːbdʒekt rɪˈmuːvəl/", zh: "一键消除 / 物体擦除" },
+      { term: "scam blocking", ipa: "/skæm ˈblɑːkɪŋ/", zh: "诈骗/骚扰电话拦截" },
+      { term: "voice focus", ipa: "/vɔɪs ˈfoʊkəs/", zh: "人声聚焦 / 通话降噪" },
+      { term: "denoise", ipa: "/diːˈnɔɪz/", zh: "图像降噪" }
     ]
   },
   {
